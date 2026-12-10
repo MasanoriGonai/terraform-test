@@ -1,4 +1,4 @@
 def handler(event, context):
-    print('test again')
+    print('test terraform')
 
     return()
