@@ -1,14 +1,6 @@
-provider "aws" {
-  region = "ap-northeast-1"
-}
-
-resource "aws_s3_bucket" "test" {
-  bucket = "test-tf-20261208"
-}
-
 # lambda用Roleの設定
-resource "aws_iam_role" "lambda_iam_role" {
-  name = "terraform_lambda_iam_role"
+resource "aws_iam_role" "this" {
+  name = "${ver.project}-${var.env}-lambda-exec-role"
 
   assume_role_policy = <<POLICY
 {
@@ -28,9 +20,9 @@ POLICY
 }
 
 # lambda用Policyの作成
-resource "aws_iam_role_policy" "lambda_access_policy" {
-  name   = "terraform_lambda_access_policy"
-  role   = aws_iam_role.lambda_iam_role.id
+resource "aws_iam_role_policy" "this" {
+  name   = "${ver.project}-${var.env}-lambda-access-policy"
+  role   = aws_iam_role.this.id
   policy = <<POLICY
 {
   "Version": "2012-10-17",
