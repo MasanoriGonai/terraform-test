@@ -23,7 +23,6 @@ on:
           - prod
 
 env:
-  ROLE_ARN: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/${{ secrets.IAM_ROLE_NAME }}
   SESSION_NAME: gh-oidc-${{ github.run_id }}-${{ github.run_attempt }}
 
 jobs:
@@ -37,6 +36,7 @@ jobs:
       pull-requests: write
     env:
       TF_WORKING_DIR: terraform/env/dev
+      ROLE_ARN: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/${{ secrets.IAM_ROLE_NAME }}
 
     steps:
       - name: Checkout
@@ -117,6 +117,7 @@ jobs:
       pull-requests: write
     env:
       TF_WORKING_DIR: terraform/env/prod
+      ROLE_ARN: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/${{ secrets.IAM_ROLE_NAME }}
 
     steps:
       - name: Checkout
