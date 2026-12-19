@@ -39,3 +39,5 @@ terraform.rc
 .tool-versions
 
 config/
+
+trust-policy.json
