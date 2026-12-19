@@ -39,3 +39,6 @@ terraform.rc
 .tool-versions
 
 config/
+
+# Trust policy (contains AWS account info)
+trust-policy.json
