@@ -37,13 +37,6 @@
 #   private_key_pem   = module.ssh.private_key_pem
 # }
 
-# module "ssh" {
-#   source    = "../../modules/ssh"
-#   project   = local.project
-#   env       = local.env
-#   developer = local.developer
-# }
-
 # module "bastion" {
 #   source           = "../../modules/bastion"
 #   project          = local.project
