@@ -60,3 +60,10 @@
 #   private_subnet_ids        = module.vpc.private_subnet_ids
 #   bastion_security_group_id = module.bastion.bastion_security_group_id
 # }
+
+# module "apigateway" {
+#   source             = "../../modules/api"
+#   project            = local.project
+#   env                = local.env
+#   private_subnet_ids = module.vpc.private_subnet_ids
+# }
