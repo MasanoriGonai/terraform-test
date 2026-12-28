@@ -67,3 +67,7 @@
 #   env                = local.env
 #   private_subnet_ids = module.vpc.private_subnet_ids
 # }
+
+# module "dynamodb" {
+#     source = "../../modules/dynamo"
+# }
